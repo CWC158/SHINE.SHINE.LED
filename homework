@@ -1,0 +1,82 @@
+const int buttonPin = 2;
+const int redled = 3;
+const int blueled = 4; 
+const int greenled = 5;
+
+int buttonState = 0;
+int ledColor = 0;
+
+bool ButtonPressed = false;
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(redled, OUTPUT);
+pinMode(blueled, OUTPUT);
+pinMode(greenled, OUTPUT);
+
+pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+buttonState = digitalRead(buttonPin);
+
+if (buttonState == HIGH  && !ButtonPressed){
+   ledColor = ledColor + 1;
+   ButtonPressed = true;
+}
+if (buttonState == LOW && ButtonPressed){
+   ButtonPressed = false;
+}
+if (ledColor == 0){
+  digitalWrite(redled, HIGH);
+  digitalWrite(blueled, HIGH);
+  digitalWrite(greenled, HIGH);
+}
+if (ledColor == 1){
+  digitalWrite(redled, LOW);
+  digitalWrite(blueled, HIGH);
+  digitalWrite(greenled, HIGH);
+}
+if (ledColor == 2){
+  digitalWrite(redled, HIGH);
+  digitalWrite(blueled, LOW);
+  digitalWrite(greenled, HIGH);
+}
+if (ledColor == 3){
+  digitalWrite(redled, HIGH);
+  digitalWrite(blueled, HIGH);
+  digitalWrite(greenled, LOW);
+}
+else if (ledColor == 4){
+  digitalWrite(redled, LOW);
+  digitalWrite(blueled, LOW);
+  digitalWrite(greenled, HIGH);
+}
+else if (ledColor == 5){
+  digitalWrite(redled, LOW);
+  digitalWrite(blueled, HIGH);
+  digitalWrite(greenled, LOW);
+}
+else if (ledColor == 6){
+  digitalWrite(redled, HIGH);
+  digitalWrite(blueled, LOW);
+  digitalWrite(greenled, LOW);
+}
+else if (ledColor == 7){
+  digitalWrite(redled, LOW);
+  digitalWrite(blueled, LOW);
+  digitalWrite(greenled, LOW);
+}
+else if (ledColor == 8){
+ ledColor = 0;
+}
+}
+
+
+
+
+
+
+
+
